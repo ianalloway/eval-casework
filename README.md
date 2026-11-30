@@ -36,6 +36,16 @@ flowchart LR
 
 The front-end code from each turn went into documents as part of that record. One version's code blocks lost some of their template placeholders (the `${...}` spans) without any sign on the page: the doc editor had turned them into equation objects on paste, and find and replace can't see those. I rebuilt the affected blocks and confirmed each one against the editor's copy by SHA-256.
 
+### Check your own export
+
+Save the original and the exported code block as separate files. Run the standalone Python 3 checker from this repository.
+
+```sh
+python3 compare_exports.py original.js exported.js
+```
+
+The checker reads both files locally and prints their SHA-256 hashes and byte counts. If the files differ, it reports the first differing byte offset, counting from zero. Line endings, whitespace and encoding changes count as differences. The exit code is `0` for a match, `1` for a mismatch, or `2` if the comparison could not run.
+
 ## Related
 
 - [ianalloway.xyz/#evals](https://ianalloway.xyz/#evals): this case and my other 2026 evaluation contracts.
